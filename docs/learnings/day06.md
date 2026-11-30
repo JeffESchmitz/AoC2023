@@ -2,29 +2,51 @@
 
 ## Context and status
 
-- Day/part: Day 6, Part 1 (Part 2 not yet reached).
-- Status: exploring. The goal is confirmed in our own words; the example trace is in progress; no code has been written.
-- Help used: coaching in learning mode, one question at a time. No hints beyond the questions so far, and no implementation.
+- Day/part: Day 6, Parts 1 and 2.
+- Status: implemented and verified against both public examples. Personal input is not yet downloaded.
+- Help used: mixed coaching and direct implementation.
 
 ## What made the problem clearer
 
 - Goal: for each race, count the whole-millisecond hold times that make the boat travel farther than that race's record. Multiply those counts together. The answer is a single count of ways, with no unit.
 - The page's example has three races. Race 1 lasts 7 ms with a 9 mm record. Race 2 lasts 15 ms with a 40 mm record. Race 3 lasts 30 ms with a 200 mm record.
 - The rules say holding the button uses up race time, and the boat moves only after release. The speed equals the hold time, in mm per ms.
+- Hold time is an integer from `0` through the race duration, inclusive.
+- Distance is `holdTime * (raceTime - holdTime)`.
+- The result must be strictly greater than the record.
 
-## Open questions
+## The approach
 
-- In the story, what does the example's product of 288 measure?
-- Race 2 at 12 ms: what speed does the boat have when released, and how much time is left to move? Does it beat 40 mm?
+The parsed input stores matching race times and records. Part 1 zips those arrays and multiplies each race's winning hold-time count.
+
+For each race, the lower half of the hold-time range is monotonic: distances increase up to the midpoint and then decrease symmetrically. A binary search finds the first hold time in `0...time/2` whose distance beats the record. The symmetry of
+`h * (T - h)` around `T / 2` gives the matching upper hold time as `T - lowerHoldTime`.
+
+The count is therefore:
+
+```text
+T - (2 * lowerHoldTime) + 1
+```
+
+This is `O(log T)` per race and `O(R)` storage for parsed races, aside from the input lines.
+
+Part 2 removes the number grouping by concatenating the parsed time values and concatenating the parsed record values. It then uses the same binary-search counting helper for the one combined race.
+
+## A useful boundary check
+
+An exact tie does not win. A five-millisecond race with a six-millimeter record has hold-time distances of `0, 4, 6, 6, 4, 0`, so none beat the record and the count is `0`.
 
 ## Evidence
 
-- No code or tests have changed yet. `Tests/Day06Tests.swift` still has an empty `testInput`, and `Sources/Day06.swift` still returns `0`.
-- Checks run: none.
+- `swift test --filter AoCTests.Day06Tests --skip '_solution'`
+- Result: 3 sample tests passed. Part 1 produced `288`; Part 2 produced `71503`; the exact-record boundary produced `0`.
+- The personal-input solution tests remain skipped until `./input.sh 6` downloads private input.
 
 ## Next time
 
-- Confirm the goal reading with the Race 2 trace before choosing an approach.
-- Then add the example and its published answer to `Tests/Day06Tests.swift`, and list boundary cases such as the zero-hold and full-hold cases.
+- Recognize a discrete quadratic predicate in a bounded integer range.
+- Search for the first threshold instead of enumerating every hold time.
+- Use symmetry only after confirming the expression is symmetric, and keep a strict comparison for the record.
+- Add exact-tie and zero/full-duration boundary cases before relying on a formula.
 
 Links: [Puzzle](https://adventofcode.com/2023/day/6) · [Solver](../../Sources/Day06.swift) · [Tests](../../Tests/Day06Tests.swift) · [Learning log](README.md)
