@@ -109,6 +109,7 @@ The code relies on gereon's [AoCTools](https://codeberg.org/gereon/AoCTools) pac
 - macOS 26 or later, with Xcode selected as the developer directory (`sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`, adjusted to your Xcode). SwiftLint and the AoCTools build need Xcode's tools, not just the Command Line Tools.
 - SwiftLint for `./lint`: `brew install swiftlint`.
 - Your adventofcode.com session cookie in `.aoc-session` for `input.sh` ([how to find it](https://www.reddit.com/r/adventofcode/comments/a2vonl/how_to_download_inputs_with_a_script/)). The file is gitignored.
+- Run `./setup` once in each clone. It turns on the git hooks that block any commit or push containing puzzle input or `.aoc-session`. See the [hooks README](.githooks/README.md).
 
 ## 🎅 Changes from the template
 
