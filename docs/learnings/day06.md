@@ -15,6 +15,13 @@
 - Distance is `holdTime * (raceTime - holdTime)`.
 - The result must be strictly greater than the record.
 
+## How the session went
+
+- Understanding came first. The goal and the example trace settled the model before any algorithm was chosen: hold time is the only decision, and it both sets the speed and uses up race time.
+- Race 2 was traced by hand. Holding for 12 ms leaves 3 ms of travel at 12 mm per ms, which is 36 mm, short of the 40 mm record. That matches the page's winning range of 4 to 11 ms.
+- The Part 2 text was not visible in a signed-out browser, which showed only Part 1. Part 2 stays hidden there until Part 1 is answered from the signed-in account.
+- Implementation came after the approach was clear. The counting method is described below.
+
 ## The approach
 
 The parsed input stores matching race times and records. Part 1 zips those arrays and multiplies each race's winning hold-time count.
@@ -50,5 +57,6 @@ An exact tie does not win. A five-millisecond race with a six-millimeter record 
 - Search for the first threshold instead of enumerating every hold time.
 - Use symmetry only after confirming the expression is symmetric, and keep a strict comparison for the record.
 - Add exact-tie and zero/full-duration boundary cases before relying on a formula.
+- Before coding Part 2, confirm which part the page shows for the signed-in account. A signed-out view can hide it.
 
 Links: [Puzzle](https://adventofcode.com/2023/day/6) · [Solver](../../Sources/Day06.swift) · [Tests](../../Tests/Day06Tests.swift) · [Learning log](README.md)
