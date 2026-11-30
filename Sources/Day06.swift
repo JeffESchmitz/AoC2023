@@ -6,55 +6,51 @@
 
 import AoCTools
 
+private struct Race {
+    let time: Int
+    let record: Int
+
+    /// Reads a line of race times above a line of record distances.
+    static func races(in sheet: String) -> [Race] {
+        let rows = sheet.lines.filter { !$0.isEmpty }.map { $0.integers() }
+        precondition(rows.count == 2 && rows[0].count == rows[1].count, "Expected one distance per time.")
+        return zip(rows[0], rows[1]).map(Race.init)
+    }
+
+    /// The number of whole-millisecond hold times that beat the record.
+    var waysToWin: Int {
+        // Distance rises with hold time up to the midpoint, so binary-search the
+        // first winning hold there. Ending on `time / 2 + 1` means no hold wins.
+        var low = 0
+        var high = time / 2 + 1
+        while low < high {
+            let hold = (low + high) / 2
+            if hold * (time - hold) > record {
+                high = hold
+            } else {
+                low = hold + 1
+            }
+        }
+        // Distance is symmetric around the midpoint: holds low...(time - low) win.
+        return max(0, time - 2 * low + 1)
+    }
+}
+
 final class Day06: AdventOfCodeDay {
     let title = "Wait For It"
-    private let times: [Int]
-    private let records: [Int]
+    private let races: [Race]
+    private let racesIgnoringSpaces: [Race]
 
     init(input: String) {
-        let lines = input.lines.filter { !$0.isEmpty }
-        precondition(lines.count >= 2, "Expected time and distance lines.")
-
-        times = lines[0].integers()
-        records = lines[1].integers()
-        precondition(times.count == records.count, "Expected one distance per time.")
+        races = Race.races(in: input)
+        racesIgnoringSpaces = Race.races(in: input.replacing(" ", with: ""))
     }
 
     func part1() async -> Int {
-        zip(times, records).reduce(1) { product, race in
-            product * winningHoldTimes(time: race.0, record: race.1)
-        }
+        races.productOf(\.waysToWin)
     }
 
     func part2() async -> Int {
-        let time = combine(times)
-        let record = combine(records)
-        return winningHoldTimes(time: time, record: record)
-    }
-
-    private func combine(_ values: [Int]) -> Int {
-        Int(values.map(String.init).joined())!
-    }
-
-    private func winningHoldTimes(time: Int, record: Int) -> Int {
-        var low = 0
-        var high = time / 2
-
-        while low < high {
-            let middle = low + (high - low) / 2
-            if middle * (time - middle) > record {
-                high = middle
-            } else {
-                low = middle + 1
-            }
-        }
-
-        guard low <= time / 2,
-              low * (time - low) > record
-        else {
-            return 0
-        }
-
-        return time - 2 * low + 1
+        racesIgnoringSpaces.productOf(\.waysToWin)
     }
 }
