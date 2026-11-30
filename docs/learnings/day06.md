@@ -3,7 +3,7 @@
 ## Context and status
 
 - Day/part: Day 6, Parts 1 and 2.
-- Status: implemented and verified against both public examples. Personal input is not yet downloaded.
+- Status: implemented and verified against both public examples. Part 1 is confirmed with personal input; Part 2 personal verification is pending.
 - Help used: mixed coaching and direct implementation.
 
 ## What made the problem clearer
@@ -40,7 +40,9 @@ An exact tie does not win. A five-millisecond race with a six-millimeter record 
 
 - `swift test --filter AoCTests.Day06Tests --skip '_solution'`
 - Result: 3 sample tests passed. Part 1 produced `288`; Part 2 produced `71503`; the exact-record boundary produced `0`.
-- The personal-input solution tests remain skipped until `./input.sh 6` downloads private input.
+- `swift test --filter AoCTests.Day06Tests/testDay06_part1_solution`
+- Result: the personal-input Part 1 test passed with the independently confirmed expected answer `140220`.
+- The personal-input Part 2 test remains pending until that answer is submitted and confirmed.
 
 ## Next time
 
