@@ -52,6 +52,6 @@ struct Day06Tests {
     @Test("Day 6 Part 2 Solution", .enabled(if: !Day06.input.isEmpty, "no puzzle input yet"))
     func testDay06_part2_solution() async {
         let day = Day06(input: Day06.input)
-        await expectAnswer(day.part2(), nil)
+        await expectAnswer(day.part2(), 39_570_185)
     }
 }
